@@ -1,0 +1,189 @@
+كلامك: عايز اخلي ال  Alert يكون في نص الصفحة ويعرض الصورة والنص الي دوست عليهالتحقيق ذلك، سنقوم بتعديل الـ Alert ليحتوي على مكان مخصص لعرض الصورة ومكان مخصص لعرض النص.عند الضغط على الزر، سنمرر معلومات الصورة والنص إلى دالة الـ JavaScript، وتقوم الدالة بحقنها داخل الـ Alert وعرضه في منتصف الشاشة تماماً.إليك الكود الكامل والمعدل (HTML, CSS, JS):1. كود الـ HTML (الصور والـ Alert الموحد)سنضع البيانات المخصصة (رابط الصورة والنص) داخل أزرار الصور باستخدام data-img و data-text:html<!-- كارت الصورة الأولى -->
+<div class="card" style="width: 18rem; margin: 10px; display: inline-block;">
+  <img src="https://picsum.photos" class="card-img-top" alt="شاطئ البحر">
+  <div class="card-body">
+    <!-- نمرر 'this' للدالة لتقرأ بيانات هذا الزر تحددياً -->
+    <button type="button" class="btn btn-primary" 
+            data-img="https://picsum.photos" 
+            data-text="منظر ساحر لشاطئ البحر عند الغروب." 
+            onclick="showAlert(this)">عرض التفاصيل</button>
+  </div>
+</div>
+
+<!-- كارت الصورة الثانية -->
+<div class="card" style="width: 18rem; margin: 10px; display: inline-block;">
+  <img src="https://picsum.photos" class="card-img-top" alt="شجرة قديمة">
+  <div class="card-body">
+    <button type="button" class="btn btn-primary" 
+            data-img="https://picsum.photos" 
+            data-text="شجرة عتيقة تعبر عن جمال الطبيعة الخضراء." 
+            onclick="showAlert(this)">عرض التفاصيل</button>
+  </div>
+</div>
+
+<!-- نافذة الـ Alert في منتصف الصفحة (توضع مرة واحدة فقط) -->
+<div id="show">
+  <div
+    id="myAlert"
+    class="alert alert-light alert-dismissible fade headerr animate__animated custom-center-alert"
+    role="alert"
+  >
+    <!-- مكان عرض الصورة ديناميكياً -->
+    <img id="alertImage" src="" alt="صورة التنبيه" class="img-fluid rounded mb-3" style="max-height: 200px; width: 100%; object-fit: cover;">
+    
+    <!-- مكان عرض النص ديناميكياً -->
+    <p id="alertText" class="mb-0 fw-bold text-center"></p>
+
+    <button
+      type="button"
+      class="btn-close"
+      onclick="closeAlert()"
+      aria-label="Close"
+    ></button>
+  </div>
+</div>
+يُرجى استخدام الرمز البرمجي بحذر.2. كود الـ CSS (لتوسيط الـ Alert بدقة وإضافة جمالية)قم بإضافة هذه الأسطر لملف الـ CSS لضمان تموضع العنصر في المنتصف تماماً وفوق جميع العناصر الأخرى:css.custom-center-alert {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  width: 90%;
+  max-width: 450px; /* عرض مناسب جداً لعرض الصورة والنص */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); /* ظل لإبراز النافذة */
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  padding: 20px;
+  display: none; /* مخفي افتراضياً */
+}
+
+/* كلاس مخصص للظهور السلس */
+.custom-center-alert.show {
+  display: block !important;
+}
+يُرجى استخدام الرمز البرمجي بحذر.3. كود الـ JavaScript (الحقن والتحريك الديناميكي)ستقوم الدالة الآن باستخراج قيم data-img و data-text من الزر المَضغوط، وتعديل محتوى الـ Alert قبل عرضه:javascriptfunction showAlert(button) {
+  // 1. جلب رابط الصورة والنص المكتوبين داخل الزر
+  const imageSrc = button.getAttribute('data-img');
+  const textContent = button.getAttribute('data-text');
+
+  // 2. استهداف عناصر الـ الـ Alert لتغيير محتواها
+  const alertImage = document.querySelector("#alertImage");
+  const alertText = document.querySelector("#alertText");
+  const alertElement = document.querySelector("#myAlert");
+
+  if (alertElement && alertImage && alertText) {
+    // 3. حقن الصورة والنص الجديدين
+    alertImage.src = imageSrc;
+    alertText.textContent = textContent;
+
+    // 4. إظهار الـ Alert وتشغيل أنيميشن الدخول
+    alertElement.classList.add("show");
+    alertElement.classList.remove("animate__fadeOutUp");
+    alertElement.classList.add("animate__fadeInDown");
+  }
+}
+
+function closeAlert() {
+  const alertElement = document.querySelector("#myAlert");
+  
+  if (alertElement) {
+    // تشغيل أنيميشن الخروج
+    alertElement.classList.remove("animate__fadeInDown");
+    alertElement.classList.add("animate__fadeOutUp");
+    
+    // الانتظار حتى ينتهي الأنيميشن ثم إخفاء العنصر
+    setTimeout(() => {
+      alertElement.classList.remove("show");
+    }, 400); // 400 مللي ثانية كافية للأنيميشن
+  }
+}
+يُرجى استخدام الرمز البرمجي بحذر.🌟 ميزة إضافية مذهلة (Overlay الخلفية):إذا كنت تريد جعل الخلفية مظلمة أو معتمة قليلاً عندما يظهر التنبيه لتركيز انتباه المستخدم عليه، يمكنك إخبارى لأشرح لك كيف نطبق كود Backdrop بسيط!هل تفضل ترك التنبيه كما هو الآن، أم ترغب في إضافة هذه الخلفية المعتمة؟لقد أرسلت: إضافة هذه الخلفية المعتمة وقلت: زإضافة هذه الخلفية المعتمةزإضافة خلفية معتمة (Overlay) خلف الـ Alert هي خطوة ممتازة لأنها تمنع المستخدم من الضغط على أي شيء آخر وتجعل التركيز بالكامل على الصورة والنص.لتحقيق ذلك بسهولة، سنقوم بإضافة عنصر HTML بسيط يمثل الخلفية المعتمة، ونظهره ونخفيه مع الـ Alert باستخدام الجافاسكريبت.إليك الكود المحدث بالكامل:1. تحديث كود الـ HTMLسنضيف ديف جديد باسم id="alertOverlay" فوق الـ Alert مباشرة:html<!-- الطبقة المعتمة (توضع في أي مكان داخل الـ body) -->
+<div id="alertOverlay" class="alert-overlay" onclick="closeAlert()"></div>
+
+<!-- نافذة الـ Alert في منتصف الصفحة كما هي -->
+<div id="show">
+  <div id="myAlert" class="alert alert-light alert-dismissible fade headerr animate__animated custom-center-alert" role="alert">
+    <img id="alertImage" src="" alt="صورة التنبيه" class="img-fluid rounded mb-3" style="max-height: 200px; width: 100%; object-fit: cover;">
+    <p id="alertText" class="mb-0 fw-bold text-center"></p>
+    <button type="button" class="btn-close" onclick="closeAlert()" aria-label="Close"></button>
+  </div>
+</div>
+يُرجى استخدام الرمز البرمجي بحذر.(لاحظ أنني أضفت onclick="closeAlert()" للخلفية، بحيث إذا ضغط المستخدم في أي مكان فارغ خارج الـ Alert يتم إغلاقه تلقائياً).2. تحديث كود الـ CSSسنقوم بتنسيق الطبقة المعتمة لتغطي الشاشة بالكامل بلون أسود شفاف، ونرفع الـ z-index الخاص بالـ Alert ليكون فوقها:css/* تنسيق الخلفية المعتمة */
+.alert-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* لون أسود بنسبة شفافية 50% */
+  z-index: 9998; /* أقل من الـ Alert برقم واحد ليكون خلفه مباشرة */
+  display: none; /* مخفي افتراضياً */
+  opacity: 0;
+  transition: opacity 0.3s ease; /* تنعيم ظهور واختفاء الخلفية */
+}
+
+/* كلاس لإظهار الخلفية المعتمة */
+.alert-overlay.show {
+  display: block;
+  opacity: 1;
+}
+
+/* تنسيق الـ Alert (تأكد من أن الـ z-index أعلى من الخلفية) */
+.custom-center-alert {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 9999; /* أعلى من الـ overlay */
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border-radius: 12px;
+  padding: 20px;
+  display: none;
+}
+
+.custom-center-alert.show {
+  display: block !important;
+}
+يُرجى استخدام الرمز البرمجي بحذر.3. تحديث كود الـ JavaScriptالآن سنجعل دالة الفتح تظهر الخلفية، ودالة الإغلاق تخفيها:javascriptfunction showAlert(button) {
+  const imageSrc = button.getAttribute('data-img');
+  const textContent = button.getAttribute('data-text');
+
+  const alertImage = document.querySelector("#alertImage");
+  const alertText = document.querySelector("#alertText");
+  const alertElement = document.querySelector("#myAlert");
+  const overlayElement = document.querySelector("#alertOverlay"); // استهداف الخلفية
+
+  if (alertElement && alertImage && alertText && overlayElement) {
+    alertImage.src = imageSrc;
+    alertText.textContent = textContent;
+
+    // إظهار الخلفية المعتمة
+    overlayElement.classList.add("show");
+
+    // إظهار الـ Alert مع الأنيميشن
+    alertElement.classList.add("show");
+    alertElement.classList.remove("animate__fadeOutUp");
+    alertElement.classList.add("animate__fadeInDown");
+  }
+}
+
+function closeAlert() {
+  const alertElement = document.querySelector("#myAlert");
+  const overlayElement = document.querySelector("#alertOverlay"); // استهداف الخلفية
+  
+  if (alertElement && overlayElement) {
+    // إخفاء الخلفية المعتمة
+    overlayElement.classList.remove("show");
+
+    // تشغيل أنيميشن الخروج للـ Alert
+    alertElement.classList.remove("animate__fadeInDown");
+    alertElement.classList.add("animate__fadeOutUp");
+    
+    setTimeout(() => {
+      alertElement.classList.remove("show");
+    }, 400);
+  }
+}
+يُرجى استخدام الرمز البرمجي بحذر.بذلك أصبح لديك نظام تنبيهات احترافي وشامل شبيه بنوافذ الـ Modals المتقدمة.هل ترغب في إضافة تأثير ضبابي (Blur) للخلفية المعتمة لتبدو أكثر عصرية، أم أن هذا المظهر ممتاز ومناسب لمشروعك؟

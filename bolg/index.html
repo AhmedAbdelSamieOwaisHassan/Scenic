@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>Scenic | Page</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Scenic is a blog that celebrates the scenic views in nature and the beauty of the natural world."
+    />
+    <meta property="og:title" content="SCENIC" />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:image"
+      content="../SCENIC-Time/images/david-deleon-CBh0Mn6o-2o-unsplash.jpg"
+    />
+    <!-- <meta property="og:url" content="https://example.com/page" /> -->
+    <meta
+      property="og:description"
+      content="Scenic is a blog that celebrates the scenic views in nature and the beauty of the natural world."
+    />
+    <meta property="og:site_name" content="SCENIC" />
+    <meta property="og:locale" content="en_US" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ"
+      crossorigin="anonymous"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/fontawesome.min.css"
+    />
+    <link rel="stylesheet" href="../animate.css" />
+    <link rel="stylesheet" href="../normalize.css" />
+    <link rel="stylesheet" href="/Style/Style.css" />
+    <!-- <script defer src="script.js"></script> -->
+  </head>
+  <body>
+    <header class="header animate__animated animate__fadeInDown accordion">
+      <!-- <nav class="navbar navbar-expand-lg bg-body-tertiary"></nav> -->
+      <div class="wrap">
+        <h1 class="primary_logo"><a href="./">Scenic</a></h1>
+        <button
+          class="open_button menu_button"
+          aria-label="Open Menu"
+          aria-expanded="false"
+          aria-controls="mainNav"
+        >
+          <svg
+            aria-hidden="true"
+            xmlns="http://www.w3.org/2000/svg"
+            class="ionicon"
+            viewBox="0 0 512 512"
+          >
+            <path
+              fill="none"
+              stroke=""
+              stroke-linecap="round"
+              stroke-miterlimit="10"
+              stroke-width="32"
+              d="M80 160h352M80 256h352M80 352h352"
+            />
+          </svg>
+        </button>
+        <nav id="mainNav" class="navigation">
+          <button class="close_button menu_button" aria-label="Close Menu">
+            <svg
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg"
+              class="ionicon"
+              viewBox="0 0 512 512"
+            >
+              <path
+                fill="none"
+                stroke=""
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="32"
+                d="M368 368L144 144M368 144L144 368"
+              />
+            </svg>
+          </button>
+          <ul class="main_nav">
+            <li><a href="/index.html">Home</a></li>
+            <li><a href="/bolg/index.html">Blog</a></li>
+            <li><a href="/Page/index.html">Page</a></li>
+            <li><a href="/Content/Content.html">Contact</a></li>
+          </ul>
+        </nav>
+        <form class="d-flex" role="search">
+          <input
+            class="form-control me-2"
+            type="search"
+            placeholder="Search"
+            aria-label="Search"
+          />
+          <button class="btn btn-outline-success search" type="submit">
+            Search
+          </button>
+        </form>
+        <button
+          class="rounded-circle theme-toggle-btn"
+          id="themeToggleBtn"
+          style="width: 3%"
+        >
+          🌙
+        </button>
+      </div>
+    </header>
+    <!--  -->
+    <main class="main show">
+      <section class="section blog">
+        <div class="wrap">
+          <figure class="figure d-flex gap-2 animate__animated">
+            <img
+              src="/images/nevin-johnson-t3dSitBknNI-unsplash.jpg"
+              alt=""
+              id="myImage"
+            />
+          </figure>
+          <h1 class="primary_heading">Nordic Sky at Night</h1>
+          <p class="meta center">
+            Posted in <span class="blog_category">Blog</span> on
+            <time datetime="2014-09-01">September 1, 2026</time> by
+            <span class="blog_author">Ahmed</span>
+          </p>
+          <div class="content" id="Content">
+            <p>
+              In this shot, the hues of sunset blend with the serenity of a calm
+              northern sky—a place where time seems to slow down just a little.
+              Here at Scenic, we seek out moments in nature that mirror the soul
+              when it finds peace.
+            </p>
+            <p>
+              At Scenic, we believe that the beauty of nature is not merely a
+              picture to be displayed, but a story to be told. Standing beneath
+              the sky after a long day, you notice the colors gradually
+              shifting: the day’s intensity fades, giving way to a profound
+              stillness that reminds us there are spaces in our lives requiring
+              nothing more than a slower breath.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+    <!--  -->
+    <footer class="footer">
+      <section class="subscribe">
+        <h2 class="secondary_heading">Subscribe for News &amp; Updates</h2>
+        <form
+          class="form wrap"
+          action=""
+          method="post"
+          target="_blank"
+          novalidate
+        >
+          <label for="name" class="sr-only">Name</label>
+          <input
+            id="name"
+            name="FNAME"
+            type="text"
+            placeholder="First Name"
+            required
+          />
+          <label for="email" class="sr-only">Email</label>
+          <input
+            id="email"
+            name="EMAIL"
+            type="email"
+            placeholder="Email"
+            required
+          />
+          <!-- Bot trap (keep) -->
+          <div aria-hidden="true" style="position: absolute; left: -5000px">
+            <input
+              type="text"
+              name="b_f792c8f7b713ce406dfcc49ad_e075a780fe"
+              tabindex="-1"
+              autocomplete="off"
+              value=""
+            />
+          </div>
+          <button type="submit" id="newsletter-submit">Subscribe</button>
+        </form>
+      </section>
+      <div class="social_footer">
+        <nav class="social_navigation">
+          <ul class="social_nav">
+            <li>
+              <a href="https://github.com/AhmedAbdelSamieOwaisHassan">
+                <span class="sr-only">Github</span>
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="ionicon"
+                  viewBox="0 0 512 512"
+                >
+                  <path
+                    d="M256 32C132.3 32 32 134.9 32 261.7c0 101.5 64.2 187.5 153.2 217.9a17.56 17.56 0 003.8.4c8.3 0 11.5-6.1 11.5-11.4 0-5.5-.2-19.9-.3-39.1a102.4 102.4 0 01-22.6 2.7c-43.1 0-52.9-33.5-52.9-33.5-10.2-26.5-24.9-33.6-24.9-33.6-19.5-13.7-.1-14.1 1.4-14.1h.1c22.5 2 34.3 23.8 34.3 23.8 11.2 19.6 26.2 25.1 39.6 25.1a63 63 0 0025.6-6c2-14.8 7.8-24.9 14.2-30.7-49.7-5.8-102-25.5-102-113.5 0-25.1 8.7-45.6 23-61.6-2.3-5.8-10-29.2 2.2-60.8a18.64 18.64 0 015-.5c8.1 0 26.4 3.1 56.6 24.1a208.21 208.21 0 01112.2 0c30.2-21 48.5-24.1 56.6-24.1a18.64 18.64 0 015 .5c12.2 31.6 4.5 55 2.2 60.8 14.3 16.1 23 36.6 23 61.6 0 88.2-52.4 107.6-102.3 113.3 8 7.1 15.2 21.1 15.2 42.5 0 30.7-.3 55.5-.3 63 0 5.4 3.1 11.5 11.4 11.5a19.35 19.35 0 004-.4C415.9 449.2 480 363.1 480 261.7 480 134.9 379.7 32 256 32z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span class="sr-only">Instagram</span>
+                <svg
+                  aria-hidden="true"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="ionicon"
+                  viewBox="0 0 512 512"
+                >
+                  <path
+                    d="M349.33 69.33a93.62 93.62 0 0193.34 93.34v186.66a93.62 93.62 0 01-93.34 93.34H162.67a93.62 93.62 0 01-93.34-93.34V162.67a93.62 93.62 0 0193.34-93.34h186.66m0-37.33H162.67C90.8 32 32 90.8 32 162.67v186.66C32 421.2 90.8 480 162.67 480h186.66C421.2 480 480 421.2 480 349.33V162.67C480 90.8 421.2 32 349.33 32z"
+                  />
+                  <path
+                    d="M377.33 162.67a28 28 0 1128-28 27.94 27.94 0 01-28 28zM256 181.33A74.67 74.67 0 11181.33 256 74.75 74.75 0 01256 181.33m0-37.33a112 112 0 10112 112 112 112 0 00-112-112z"
+                  />
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a
+                href="linkedin.com/in/ahmed-abdel-samie-owais-hassan-73955126a/
+"
+              >
+                <span class="sr-only">LinkedIn</span>
+                <svg
+                  aria-hidden="true"
+                  xmlns=""
+                  class="ionicon"
+                  viewBox="0 0 512 512"
+                >
+                  <path
+                    d="M444.17 32H70.28C49.85 32 32 46.7 32 66.89v374.72C32 461.91 49.85 480 70.28 480h373.78c20.54 0 35.94-18.21 35.94-38.39V66.89C480.12 46.7 464.6 32 444.17 32zm-273.3 373.43h-64.18V205.88h64.18zM141 175.54h-.46c-20.54 0-33.84-15.29-33.84-34.43 0-19.49 13.65-34.42 34.65-34.42s33.85 14.82 34.31 34.42c-.01 19.14-13.31 34.43-34.66 34.43zm264.43 229.89h-64.18V296.32c0-26.14-9.34-44-32.56-44-17.74 0-28.24 12-32.91 23.69-1.75 4.2-2.22 9.92-2.22 15.76v113.66h-64.18V205.88h64.18v27.77c9.34-13.3 23.93-32.44 57.88-32.44 42.13 0 74 27.77 74 87.64z"
+                  />
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <p class="copyright">
+          Scenic &copy; <span id="date"></span> | Design by
+          <a
+            href="https://github.com/AhmedAbdelSamieOwaisHassan"
+            target="_blank"
+            >Ahmed-abdelsamie</a
+          >
+          | Images by
+          <a href="https://unsplash.com/" target="_blank">Unsplash</a>
+        </p>
+      </div>
+    </footer>
+  </body>
+
+  <script src="/JS/indexRequest.js"></script>
+</html>
